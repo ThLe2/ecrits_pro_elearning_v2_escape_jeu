@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape game — Le dernier mail avant 17 h — Écrits professionnels — @learning</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{white-space:nowrap}thead th:first-child{width:22%}.et{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:0;list-style:none}.et li{flex:1;min-width:92px;border:2px solid var(--filet);border-radius:10px;background:#fff;text-align:center;padding:8px 4px;font-size:12.5px;color:#6E5F69}
+.et b{display:block;font-size:24px;line-height:1.2;color:var(--prune-fonce)}.et .on{border-color:var(--prune);background:#FBF3F8}.et .ok{border-color:var(--ok)}
+.hor{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--prune-fonce);color:#fff;border-radius:10px;padding:10px 16px;margin:16px 0;font-weight:700}.hor span:last-child{font-size:22px;font-variant-numeric:tabular-nums}
+.salle{background:#fff;border:1px solid var(--filet);border-radius:12px;padding:20px 22px;margin:14px 0}.salle h2{margin:2px 0 8px}.surt{font-size:13px;font-weight:700;color:var(--prune);margin:0}
+.c{font:inherit;border:2px solid var(--filet);background:#fff;border-radius:9px;padding:9px 14px;cursor:pointer;color:var(--gris);text-align:left}.c:hover{border-color:var(--accent)}.c:focus-visible,.cut:focus-visible,.seg:focus-visible{outline:3px solid var(--prune);outline-offset:2px}
+.c[aria-pressed=true]{border-color:var(--prune);background:var(--prune-clair);font-weight:700}.c:disabled{cursor:default}.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.lg{padding:12px 0;border-bottom:1px solid var(--filet)}.lg p{margin:0 0 8px;font-weight:600}.ch{display:flex;flex-wrap:wrap;gap:8px}.revoir{box-shadow:0 0 0 3px #F0C36A}
+.txt{font-size:19px;line-height:2.3}.cut{border:0;background:none;padding:0 5px;margin:0;font:inherit;cursor:pointer;color:var(--accent);min-width:20px;min-height:32px}.cut:hover{background:var(--prune-clair);border-radius:4px}.cut.on{color:var(--prune);font-weight:800}.cut:disabled{cursor:default}
+.seg{font:inherit;border:0;border-bottom:2px dotted var(--accent);background:none;padding:2px 3px;cursor:pointer;color:inherit}.seg[aria-pressed=true]{background:#FBE3E3;border-bottom:2px solid var(--ko);font-weight:700}
+.duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}@media(max-width:640px){.duo{grid-template-columns:1fr}}.mel{border:1px solid var(--filet);border-radius:10px;padding:6px 16px}
+.fi{background:#FCF8F0;border-left:5px solid var(--amb);border-radius:0 8px 8px 0;padding:10px 14px;font-size:15px}.fi dt{font-weight:700;color:#7A5714}.fi dd{margin:0 0 8px}
+.b{font:inherit;font-weight:700;border:0;border-radius:9px;background:var(--prune);color:#fff;padding:11px 22px;cursor:pointer;margin-top:14px}.b:hover{background:var(--prune-fonce)}
+.ret{border-radius:8px;padding:10px 14px;margin-top:12px;font-weight:600}.ret.k{background:#FCF1DC;color:#6B4A0C}.ret.o{background:#E9F5EE;color:#1F5A38}.why{font-size:15px;margin:10px 0 0;padding-left:20px}.why li{margin:4px 0}
+.cad{background:#FBF3F8;border:2px solid var(--accent);border-radius:10px;padding:14px 18px;margin-top:16px}.cad input{font:inherit;font-size:24px;text-align:center;border:2px solid var(--prune);border-radius:8px;padding:6px;width:64px;margin-right:10px}.cad input.l{width:170px;letter-spacing:8px}.cad label{font-weight:700;display:block;margin-bottom:8px}
+.code{font-size:44px;font-weight:800;letter-spacing:12px;color:var(--prune-fonce);text-align:center;margin:10px 0}</style></head><body>
+<header class="bandeau"><div class="wrap"><div class="chapitre">Écrits professionnels — @learning <span>/</span> Escape game</div><h1>Escape game — Le dernier mail avant 17 h</h1><p class="sous">Cinq cadenas, un par module, pour débloquer la boîte d’envoi</p></div></header>
+<div class="wrap"><div id="jeu"></div><footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer></div><script>const D=[{"type": "select", "titre": "Le registre des colis", "module": "Module 1 — Orthographe", "mission": "Hugo a pris huit notes. Cliquez sur celles qui sont **sans faute**, puis validez.", "items": [["Le colis a été remis au gardien.", 1, "« Avait été remis » convient : a, sans accent. Et « avait été pris » : remis."], ["On à retrouvé vos deux moules.", 0, "« On avait retrouvé » : on écrit a, sans accent."], ["Merci de confirmé votre numéro.", 0, "« Merci de prendre » : on écrit confirmer."], ["Chaque cliente reçoit une notice.", 1, "« Chaque » est toujours suivi du singulier."], ["Les joints son neufs.", 0, "« Les joints étaient neufs » : on écrit sont."], ["Dites-nous ou livrer le four.", 0, "Il s'agit d'un lieu : où, avec un accent."], ["Elles ont choisi leurs couleurs.", 1, "« Elles avaient choisi » : ont. Plusieurs couleurs : leurs."], ["Ses transporteurs-là sont en retard.", 0, "On les montre du doigt : ces transporteurs-là."]], "question": "Combien de notes sont sans faute ?"}, {"type": "choix", "titre": "La chaîne des accords", "module": "Module 2 — Grammaire", "mission": "Choisissez la bonne forme dans chaque phrase, puis validez.", "items": [["La friteuse est …", ["réparé", "réparée", "réparés"], 1, "Avec être, accord avec le sujet : la friteuse."], ["Nous avons … trois colis.", ["expédié", "expédiés", "expédier"], 0, "Avec avoir, les trois colis sont placés après le verbe : pas d'accord."], ["Voici les filtres que vous avez …", ["commandé", "commander", "commandés"], 2, "« Que » reprend les filtres, placés avant le verbe : accord."], ["La cliente s'est … sur notre site.", ["inscrit", "inscrite", "inscrites"], 1, "S'inscrire : accord avec le sujet, la cliente."], ["Nos collègues se sont … hier.", ["parlé", "parlés", "parler"], 0, "Ils ont parlé à eux-mêmes, l'un à l'autre : pas d'accord."], ["Ces tasses, Hugo les a …", ["emballé", "emballés", "emballées"], 2, "« Les » reprend les tasses, placées avant le verbe : accord."]], "question": "Combien de participes sont restés sans accord ?"}, {"type": "coupe", "titre": "Le message sans fin", "module": "Module 3 — Ponctuation", "mission": "Ce message n'a plus aucun point. Cliquez **entre deux mots** pour terminer une phrase. Cliquez de nouveau pour annuler.", "phrases": ["votre four est arrivé", "il vous attend au dépôt", "les retraits se font avant 18 heures", "pensez à votre bon de commande", "notre équipe chargera le carton"], "why": "Une phrase porte une seule idée. Chaque point est suivi d'une majuscule.", "question": "Combien de phrases compte maintenant le message ?"}, {"type": "intrus", "titre": "Le coffre aux mots", "module": "Module 4 — Vocabulaire", "mission": "Sur chaque ligne, cliquez sur l'expression à **ne pas écrire** à un client.", "items": [["Pour relier deux idées", ["cependant", "du coup", "toutefois", "en revanche"], 1, "« Du coup » appartient à l'oral."], ["Pour parler du présent", ["au jour d'aujourd'hui", "à ce jour", "actuellement", "en ce moment"], 0, "« Au jour d'aujourd'hui » dit deux fois la même chose."], ["Pour saluer", ["Bonjour Madame,", "Monsieur,", "Coucou,", "Madame, Monsieur,"], 2, "« Coucou » est familier."], ["Pour annoncer un sujet", ["au sujet de", "au niveau de", "à propos de", "concernant"], 1, "« Au niveau de » s'emploie pour une hauteur, pas pour un sujet."]], "question": "Chaque intrus occupe une place sur sa ligne, de 1 à 4. Quelle est la somme des quatre places ?"}, {"type": "controle", "titre": "Le dernier contrôle", "module": "Module 5 — Mail et courrier", "mission": "Comparez le mail à la fiche. Cliquez sur chaque information **fausse**, puis validez.", "fiche": [["Cliente", "Mme Inès Delattre"], ["Commande", "n° 60719"], ["Article retourné", "Service à fondue Chalet"], ["Remboursement", "64 €, par virement"], ["Délai", "Sous dix jours"], ["Pièce à joindre", "Le reçu de retour"]], "mail": ["Objet : Votre remboursement — commande [n° 60791|1|La commande est la n° 60719.]", "Bonjour [Madame Delattre|0|],", "Nous avons bien reçu votre [service à fondue Chalet|0|].", "Vous serez remboursée de [84 €|1|Le montant est de 64 €.], par [virement|0|], sous [deux jours|1|Le délai est de dix jours.].", "Vous trouverez ci-joint [votre facture|1|La pièce à joindre est le reçu de retour.].", "Bien cordialement,", "[Camille Morel, service client|0|]"], "question": "Combien d'informations étaient fausses ?"}],Z=document.getElementById('jeu');let s=-1,sec=0,ch=[],fini=false,essais=0,st=null;
+const CLE='tmk-escape-mail';try{const v=JSON.parse(sessionStorage.getItem(CLE));if(v){ch=v.ch;sec=v.sec;s=v.s}}catch(e){}
+const garder=()=>{try{sessionStorage.setItem(CLE,JSON.stringify({ch,sec,s}))}catch(e){}};
+const E=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const gras=(n,t)=>{t.split('**').forEach((x,i)=>n.append(i%2?E('strong','',x):x));return n};
+const seg=l=>l.split(/(\[[^\]]+\])/).filter(Boolean).map(x=>x[0]==='['?x.slice(1,-1).split('|'):x);
+const chiffre=r=>r.type==='select'?r.items.filter(i=>i[1]).length:r.type==='choix'?r.items.filter(i=>i[2]===0).length:r.type==='coupe'?r.phrases.length:r.type==='intrus'?r.items.reduce((a,i)=>a+i[2]+1,0):r.mail.flatMap(seg).filter(x=>Array.isArray(x)&&x[1]==='1').length;
+const CODE=D.map(chiffre).join('');
+const heure=()=>{const m=16*60+35+Math.floor(sec/60);return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+setInterval(()=>{if(s<0||fini)return;sec++;const h=document.getElementById('h');if(h)h.textContent=heure();
+ if(sec===1500)document.getElementById('hm').textContent='Nadia a obtenu un délai : terminez tranquillement.';if(sec%10===0)garder()},1000);
+function bouton(p,t,f){const b=E('button','b',t);b.type='button';b.onclick=f;p.append(b);return b}
+function etat(){const u=E('ol','et');D.forEach((r,i)=>{const l=E('li',i<ch.length?'ok':i===s?'on':'');l.append(E('b','',i<ch.length?ch[i]:'?'),r.titre);l.setAttribute('aria-label',r.titre+' : '+(i<ch.length?'cadenas ouvert, chiffre '+ch[i]:'cadenas fermé'));u.append(l)});return u}
+function retour(p,t,ok){let r=p.querySelector('.ret');if(!r){r=E('p','ret');r.setAttribute('role','status');p.append(r)}r.className='ret '+(ok?'o':'k');r.textContent=t}
+function aller(n){s=n;essais=0;garder();dessiner();scrollTo({top:0,behavior:'smooth'})}
+const AIDE={select:'Refaites les tests de remplacement, une note à la fois.',choix:'Cherchez d’abord le mot repris par le participe.',coupe:'Lisez à voix haute : où votre voix s’arrête-t-elle ?',intrus:'Imaginez chaque expression en tête d’une lettre.',controle:'Reprenez la fiche ligne par ligne.'};
+function dessiner(){Z.textContent='';
+ if(s<0){const c=E('div','salle');c.append(E('p','surt','16 h 35 — Service client'),E('h2','','La boîte d’envoi est bloquée'),
+  E('p','','Mme Delattre attend la confirmation de son remboursement avant 17 h. Le mail est prêt, mais la boîte d’envoi est protégée par cinq cadenas.'),
+  E('p','','Chaque cadenas correspond à un module de la journée. Résolvez l’énigme, trouvez le chiffre, puis ouvrez le cadenas suivant. Les cinq chiffres forment le code d’envoi.'),
+  E('p','','Vous pouvez vous tromper et recommencer autant de fois que nécessaire. L’heure tourne, mais elle ne bloque jamais le jeu. Gardez vos fiches mémo à portée de main.'));bouton(c,'Commencer',()=>aller(0));Z.append(c);return}
+ const h=E('div','hor');const hm=E('span','','Fermeture à 17 h');hm.id='hm';const hh=E('span','',heure());hh.id='h';h.append(hm,hh);Z.append(h,etat());
+ if(s>=D.length)return fin();
+ const r=D[s],c=E('section','salle');c.append(E('p','surt','Cadenas '+(s+1)+' sur 5 · '+r.module),E('h2','',r.titre),gras(E('p'),r.mission));const z=E('div');c.append(z);Z.append(c);JEUX[r.type](r,z);
+ const v=bouton(c,'Valider',()=>{const m=st.faux();if(m.length){essais++;const n=m.length;
+   retour(c,'Ce n’est pas encore ça. '+(essais>1?'Les endroits à revoir sont signalés en jaune.':AIDE[r.type]));
+   z.querySelectorAll('.revoir').forEach(x=>x.classList.remove('revoir'));if(essais>1)m.forEach(x=>x.classList.add('revoir'));return}
+  z.querySelectorAll('button').forEach(b=>b.disabled=true);z.querySelectorAll('.revoir').forEach(x=>x.classList.remove('revoir'));v.remove();retour(c,'Énigme résolue !',true);
+  const w=E('ul','why');st.why().forEach(t=>w.append(E('li','',t)));c.append(w);cadenas(c,r)})}
+function cadenas(c,r){const k=E('div','cad'),l=E('label','',r.question),i=E('input');i.id='ch';l.htmlFor='ch';i.inputMode='numeric';i.maxLength=1;i.autocomplete='off';k.append(l,i);
+ const f=()=>{if(i.value.trim()===String(chiffre(r))){ch.push(i.value.trim());aller(s+1)}else retour(k,'Ce chiffre n’ouvre pas le cadenas. Recomptez.')};bouton(k,'Ouvrir le cadenas',f);i.onkeydown=e=>{if(e.key==='Enter')f()};c.append(k);i.focus({preventScroll:true});k.scrollIntoView({behavior:'smooth',block:'nearest'})}
+const bas=(b,v)=>b.setAttribute('aria-pressed',v),est=b=>b.getAttribute('aria-pressed')==='true';
+const JEUX={
+ select(r,z){z.className='gr';const B=r.items.map(i=>{const b=E('button','c',i[0]);b.type='button';bas(b,false);b.onclick=()=>bas(b,!est(b));z.append(b);return b});
+  st={faux:()=>B.filter((b,k)=>est(b)!==!!r.items[k][1]),why:()=>r.items.map(i=>(i[1]?"✓ ":"✗ ")+i[0]+' '+i[2])}},
+ choix(r,z){const L=r.items.map(i=>{const d=E('div','lg');d.append(E('p','',i[0]));const g=E('div','ch');const B=i[1].map(o=>{const b=E('button','c',o);b.type='button';bas(b,false);b.onclick=()=>B.forEach(x=>bas(x,x===b));g.append(b);return b});d.append(g);z.append(d);return{g,B}});
+  st={faux:()=>L.filter((l,k)=>!est(l.B[r.items[k][2]])).map(l=>l.g),why:()=>r.items.map(i=>i[1][i[2]]+' — '+i[3])}},
+ intrus(r,z){JEUX.choix(r,z);st.why=()=>r.items.map(i=>i[3])},
+ coupe(r,z){z.className='txt';const W=[],F=new Set();let n=0;r.phrases.forEach(p=>{p.split(' ').forEach(w=>{W.push(w);n++});F.add(n-1)});F.delete(n-1);const C=new Set(),S=[],K=[];
+  const maj=()=>W.forEach((w,i)=>{S[i].textContent=(i===0||C.has(i-1)?w[0].toUpperCase()+w.slice(1):w)+(i===n-1?'.':'');if(K[i]){K[i].textContent=C.has(i)?'. ':'·';K[i].classList.toggle('on',C.has(i));bas(K[i],C.has(i))}});
+  W.forEach((w,i)=>{const x=E('span');S.push(x);z.append(x);if(i<n-1){const b=E('button','cut');b.type='button';b.setAttribute('aria-label','Terminer la phrase après « '+w+' »');b.onclick=()=>{C.has(i)?C.delete(i):C.add(i);maj()};K.push(b);z.append(b,document.createElement('wbr'))}});maj();
+  st={faux:()=>K.filter((b,i)=>C.has(i)!==F.has(i)),why:()=>[r.why]}},
+ controle(r,z){z.className='duo';const m=E('div','mel'),f=E('div','fi'),dl=E('dl');f.append(E('strong','','Fiche de la cliente'),dl);r.fiche.forEach(([a,b])=>dl.append(E('dt','',a),E('dd','',b)));const B=[];
+  r.mail.forEach(l=>{const p=E('p');seg(l).forEach(x=>{if(!Array.isArray(x)){p.append(x);return}const b=E('button','seg',x[0]);b.type='button';bas(b,false);b.onclick=()=>bas(b,!est(b));B.push([b,x]);p.append(b)});m.append(p)});z.append(m,f);
+  st={faux:()=>B.filter(([b,x])=>est(b)!==(x[1]==='1')).map(x=>x[0]),why:()=>B.filter(([b,x])=>x[1]==='1').map(([b,x])=>x[0]+' : '+x[2])}}};
+function fin(){const c=E('section','salle');Z.append(c);
+ if(!fini){c.append(E('p','surt','Les cinq cadenas sont ouverts'),E('h2','','Composez le code d’envoi'),E('p','','Reprenez les cinq chiffres dans l’ordre des cadenas.'));const k=E('div','cad'),l=E('label','','Code à cinq chiffres'),i=E('input','l');i.id='co';l.htmlFor='co';i.inputMode='numeric';i.maxLength=5;i.autocomplete='off';k.append(l,i);
+  const f=()=>{if(i.value.trim()===CODE){fini=true;dessiner()}else retour(k,'Le code est refusé. Vérifiez l’ordre des chiffres.')};bouton(k,'Envoyer le mail',f);i.onkeydown=e=>{if(e.key==='Enter')f()};c.append(k);return}
+ const h=heure();c.append(E('p','surt','Mail envoyé à '+h),E('h2','','Bravo, Mme Delattre a sa réponse !'),E('p','code',CODE),E('p','','Notez ce code : il vous est demandé à l’étape suivante du parcours.'),
+  E('p','','Vous venez de reprendre les réflexes de la journée : remplacer pour trancher, chercher le mot repris par le participe, une idée par phrase, un registre soigné et un contrôle des faits avant l’envoi.'));
+ bouton(c,'Rejouer',()=>{ch=[];sec=0;fini=false;aller(-1)})}
+dessiner();</script></body></html>
